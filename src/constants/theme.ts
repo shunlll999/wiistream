@@ -7,21 +7,22 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+const palette = {
+  text: '#FFFFFF',
+  background: '#0D0921',
+  backgroundElement: '#171233',
+  backgroundSelected: '#241D4A',
+  textSecondary: '#8F8BAA',
+  accent: '#C6F432',
+  accentText: '#0D0921',
+  border: '#2A2450',
+  danger: '#FF4D6D',
+} as const;
+
+/** The design is dark-only, so both schemes share the same palette. */
 export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
+  light: palette,
+  dark: palette,
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
